@@ -204,15 +204,15 @@ const paths = {
 const sum = a => a.reduce((x,y)=>x+y,0);
 const combine = rows => labels.map((_,i)=>sum(rows.map(r=>r[i])));
 const transferred = counts => sum(counts.slice(3));
-const percent = (n,total) => (total ? 100*n/total : 0).toLocaleString('ru-RU',
-  {minimumFractionDigits:n && n!==total?1:0,maximumFractionDigits:1})+'%';
+const percent = (n,total,digits=0) => (total ? 100*n/total : 0).toLocaleString('ru-RU',
+  {minimumFractionDigits:digits,maximumFractionDigits:1})+'%';
 const plural = n => ({one:'экран',few:'экрана',many:'экранов'})[new Intl.PluralRules('ru').select(n)];
 const all = Object.values(groups);
 const screens = combine(all.map(group=>group[0]));
 const total = sum(screens), ready = transferred(screens);
 $('date').dateTime=date;
 $('date').textContent=new Date(date+'T00:00:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-$('percent').textContent=percent(ready,total);
+$('percent').textContent=percent(ready,total,1);
 $('ratio').textContent=ready+' из '+total+' '+plural(total);
 $('accepted').textContent=screens[5];
 $('left').textContent=total-ready;
