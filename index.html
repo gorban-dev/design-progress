@@ -4,264 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Мастер-макет Android · Перенос в Figma</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Мастер-макет Android · Перенесено в Figma</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#152e37;--muted:#586e77;--line:#e1e9e9;--mint:#68e2c4;--teal:#007b6a}
-body{margin:0;background:#f4f7f7;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
-main{width:min(1060px,93%);margin:0 auto 60px}
-header,.brand,.date,.heading,.filters,.legend,.mode,.measure,.name,.number{display:flex;align-items:center}
-header,.heading,.legend{justify-content:space-between}
-header{padding:29px 0 25px}
-h1,h2,p{margin:0}
-.brand{gap:12px}
-h1{font-size:21px;letter-spacing:-.7px;font-weight:680}
-.brand>span{border-left:1px solid #c8d4d7;padding-left:13px;font-size:15px;color:var(--muted)}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.brand svg{height:34px;width:34px}
-.date{font-size:14px;color:var(--muted);gap:8px}
-.date svg{width:17px}
-.hero{background:radial-gradient(ellipse at 98% -55%,#17696e 0%,transparent 65%),#102f39;color:white;padding:32px 38px 27px;border-radius:24px}
-.hero h2{font-size:16px;font-weight:520;color:#d4e5e9}
-.metrics{display:grid;grid-template-columns:1.75fr 1fr 1fr;align-items:end;gap:14px}
-.number{gap:18px;flex-wrap:wrap;margin:11px 0 0;align-items:baseline}
-#percent{font-size:clamp(54px,7vw,78px);font-weight:620;letter-spacing:-.064em;line-height:1;color:var(--mint)}
-#ratio{font-size:17px}
-.stat{padding-left:clamp(14px,3vw,40px);border-left:1px solid #ffffff36;margin-bottom:4px}
-.stat b{display:block;font-size:37px;line-height:1.12;letter-spacing:-1.5px;font-weight:570;margin-bottom:6px}
-.stat span{color:#d4e5e9;font-size:14px}
-#stripes{display:flex;gap:clamp(2px,.34vw,5px);height:34px;margin:29px 0 13px}
-#stripes i{flex:1;background:#ffffff25;border-radius:4px}
-#stripes .done{background:var(--mint)}
-.legend{color:#cbdee2;font-size:13px;gap:12px;flex-wrap:wrap}
-.legend span{display:flex;align-items:center;gap:8px}
-.legend span:before{content:"";height:12px;width:6px;background:var(--mint);border-radius:2px}
-.heading{margin:34px 0 17px;gap:15px;flex-wrap:wrap}
-h2{font-size:24px;font-weight:670;letter-spacing:-.6px}
-button,select{font:inherit;color:inherit;cursor:pointer}
-button{border:none;background:none;padding:0}
-.mode{background:#e5ecec;padding:4px;border-radius:13px;gap:3px}
-.mode button{border-radius:10px;font-size:14px;min-height:38px;padding:8px 15px;color:#516870;font-weight:570}
-.mode button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 5px #1a38451a}
-.mode b{font-size:13px;margin-left:5px;font-weight:570;color:var(--teal)}
-.panel{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.filters{padding:18px 24px;gap:10px;flex-wrap:wrap}
-select{appearance:none;min-height:41px;border-radius:10px;font-size:14px;background:white;border:1px solid #d3dedf;padding:8px 35px 8px 14px;width:100%}
-label{position:relative;min-width:177px}
-label:after,summary:after{content:"";border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;width:7px;height:7px;transform:rotate(45deg);display:block}
-label:after{position:absolute;right:16px;top:15px;pointer-events:none}
-#reset{color:var(--teal);font-size:14px;font-weight:550;min-height:40px;padding:0 6px}
-#reset:disabled{display:none}
-#matches{margin-left:auto;color:var(--muted);font-size:14px}
-#extraSummary{padding:0 24px 16px;font-size:14px;color:var(--muted)}
-.columns,summary{display:grid;grid-template-columns:1fr 1.25fr 90px 24px;gap:22px;align-items:center;padding:0 26px}
-.columns{background:#f6f9f9;color:#52666e;font-size:13px;font-weight:540;min-height:41px;border-top:1px solid var(--line)}
-.columns span:nth-child(3),.share{text-align:right}
-summary{list-style:none;cursor:pointer;min-height:65px;font-weight:560}
-summary::-webkit-details-marker{display:none}
-summary:after{justify-self:end;margin:0 3px 4px 0;color:#61747c;transition:transform .15s}
-details[open] summary:after{transform:rotate(225deg);margin-bottom:-3px}
-details{border-top:1px solid var(--line)}
-summary:hover,details[open]{background:#f6fbfa}
-.name{gap:13px}
-.name svg{color:#4a6871}
-.measure{gap:20px}
-.track{height:8px;background:#e8eeee;border-radius:10px;flex:1;overflow:hidden}
-.fill{display:block;background:#10ac90;height:100%;border-radius:inherit}
-.measure b{min-width:63px;font-weight:510;text-align:right;font-size:14px}
-.share{color:var(--teal)}
-.zero{color:var(--muted);font-weight:450}
-.breakdown{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:0 24px 18px;font-size:13px;color:var(--muted)}
-.breakdown p{padding:11px;border:1px solid var(--line);border-radius:10px;background:white}
-.breakdown b{display:block;font-size:20px;color:var(--ink)}
-.breakdown .selected{border-color:var(--teal)}
-#empty{text-align:center;padding:48px 16px;color:var(--muted)}
-footer{color:var(--muted);font-size:14px;max-width:780px;padding:22px 4px}
-footer summary{display:flex;padding:0;gap:13px;font-size:15px;color:var(--ink);min-height:36px}
-footer details{border:none}
-footer p{margin:6px 0}
-footer details[open],footer summary:hover{background:none}
-:focus-visible{outline:3px solid #1e82c9;outline-offset:-3px}
-@media(max-width:850px){
-.metrics{grid-template-columns:1.6fr 1fr 1fr}
-.number{gap:8px}
-#ratio{font-size:15px}
-.hero{padding:26px}
-.columns,summary{gap:16px;grid-template-columns:1fr 1fr 68px 15px}
-.breakdown{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:700px){
-main{width:92%}
-header{padding:22px 0 17px;gap:9px;flex-wrap:wrap}
-h1{font-size:18px}
-.brand{gap:8px}
-.brand svg{width:28px;height:28px}
-.brand>span{font-size:14px;padding-left:9px}
-.date{font-size:13px}
-.metrics{grid-template-columns:1fr 1fr;align-items:start;gap:20px 10px}
-.metrics>div:first-child{grid-column:span 2}
-.hero{padding:22px;border-radius:18px}
-.stat{padding-left:16px;margin:0}
-.stat:nth-child(2){border:0;padding:0}
-.stat b{font-size:29px}
-.stat span,.legend{font-size:13px}
-#stripes{height:25px;margin:21px 0 12px;gap:1.5px}
-#stripes i{border-radius:2px}
-.heading{margin:25px 0 13px;gap:10px}
-h2{font-size:21px}
-.mode{width:100%}
-.mode button{flex:auto;padding:7px 5px;font-size:13px}
-.filters{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.filters label{min-width:0}
-select{font-size:13px;padding:6px 21px 6px 8px}
-label:after{right:10px}
-#matches{grid-column:1;grid-row:2;margin:0;font-size:13px}
-#reset{grid-column:2;grid-row:2;min-height:25px;text-align:right;font-size:13px}
-.columns,summary{padding:0 16px;grid-template-columns:1fr 62px 56px 10px;gap:9px}
-.columns{font-size:12px}
-.columns span:nth-child(2){grid-column:span 2;text-align:right}
-.columns span:nth-child(3){display:none}
-summary{position:relative;min-height:73px;padding-bottom:13px;font-size:14px}
-.name{gap:8px}
-.name svg{width:17px}
-.track{position:absolute;left:16px;right:16px;bottom:14px;height:5px}
-.measure b{min-width:100%;font-size:13px}
-.breakdown{padding:0 12px 12px;grid-template-columns:repeat(2,1fr)}
-.panel{border-radius:16px}
-}
-@media(max-width:385px){
-.hero{padding:17px}
-#ratio{font-size:14px}
-.name svg{display:none}
-.filters{grid-template-columns:1fr auto}
-.filters label{grid-column:span 2}
-#matches,#reset{grid-row:3}
-.columns,summary{padding-left:12px;padding-right:12px;gap:6px}
-}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#f4f7f7;color:#152e37;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(90%,760px);padding:32px 0}
+header,.brand{display:flex;align-items:center}
+header{justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 2px 20px}
+.brand{font-size:clamp(16px,3vw,20px);letter-spacing:-.03em;font-weight:650;gap:10px}
+svg{width:1.75em;height:1.75em}
+.brand span{border-left:1px solid #c8d4d7;padding-left:10px;font-size:.8em;font-weight:450;letter-spacing:0;color:#52666e}
+time{font-size:14px;color:#52666e}
+section{padding:clamp(24px,6vw,54px);color:white;background:radial-gradient(ellipse at 98% -40%,#17696e 0%,transparent 72%),#102f39;border-radius:clamp(20px,4vw,32px);box-shadow:0 14px 40px #133e4510}
+h1,p{margin:0;font-weight:500;letter-spacing:-.02em}
+h1{font-size:clamp(18px,3vw,24px)}
+#percent{margin:16px 0 12px;font-size:clamp(64px,15vw,128px);line-height:1;font-weight:650;letter-spacing:-.065em;color:#68e2c4}
+#ratio{font-size:clamp(16px,3vw,21px);color:#e1eeee}
+progress{display:block;width:100%;margin-top:clamp(24px,5vw,40px);height:12px;appearance:none;border:0;background:#ffffff25;border-radius:10px;overflow:hidden}
+progress::-webkit-progress-bar{background:transparent}
+progress::-webkit-progress-value{background:#68e2c4;border-radius:10px}
+progress::-moz-progress-bar{background:#68e2c4;border-radius:10px}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div class="brand">
-<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#102f39" stroke="none"/><path d="M7 21l11 6 11-6M7 16l11 6 11-6" stroke="#68e2c4"/><path d="M7 11l11-6 11 6-11 6Z" fill="#b5fbe3" stroke="none"/></svg>
-<h1>Мастер-макет</h1><span>Android</span></div>
-<div class="date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><time id="date"></time></div>
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#102f39"/><path d="M7 21l11 6 11-6M7 16l11 6 11-6" fill="none" stroke="#68e2c4" stroke-width="1.75" stroke-linecap="round"/><path d="M7 11l11-6 11 6-11 6Z" fill="#b5fbe3"/></svg>
+Мастер-макет <span>Android</span></div>
+<time datetime="2026-12-25">25 декабря 2026</time>
 </header>
-<noscript>Для просмотра интерактивной сводки включите JavaScript.</noscript>
-<section class="hero" aria-label="Общий прогресс">
-<div class="metrics">
-<div><h2>Перенесено в Figma</h2><div class="number"><b id="percent"></b><span id="ratio"></span></div></div>
-<div class="stat"><b id="left"></b><span>Осталось перенести</span></div>
-<div class="stat"><b id="accepted"></b><span>Прошли приёмку</span></div>
-</div>
-<div id="stripes" aria-hidden="true"></div>
-<div class="legend"><span>Одно деление — один экран</span><p id="active"></p></div>
+<section>
+<h1>Перенесено в Figma</h1>
+<p id="percent">3,6%</p>
+<p id="ratio">5 из 138 экранов и окон</p>
+<progress aria-hidden="true" value="5" max="138"></progress>
 </section>
-<div class="heading"><h2>Карта разделов</h2>
-<div class="mode" role="group" aria-label="Тип интерфейса">
-<button id="screens" aria-pressed="true">Экраны <b></b></button>
-<button id="extras" aria-pressed="false">Панели и окна <b></b></button>
-</div></div>
-<section class="panel" aria-label="Прогресс разделов">
-<div class="filters">
-<label><select aria-label="Раздел" id="group"><option value="">Все разделы</option></select></label>
-<label><select aria-label="Статус" id="status"><option value="">Все статусы</option></select></label>
-<button id="reset" disabled>Сбросить</button>
-<span id="matches" role="status"></span>
-</div>
-<p id="extraSummary" hidden></p>
-<div class="columns" aria-hidden="true"><span>Раздел</span><span id="metric">Перенесено</span><span>Доля</span></div>
-<div id="rows"></div>
-<p id="empty" hidden>По этим фильтрам ничего нет. Измените выбор или сбросьте фильтры.</p>
-</section>
-<footer><details><summary>Как считается прогресс</summary>
-<p>Перенос засчитывается, когда основные сценарии экрана есть в Figma. Сюда входят статусы «В макете», «На проверке» и «Принято». Приёмка подтверждает проверку всех состояний.</p>
-<p>Верхний показатель всегда относится ко всем экранам. Панели, диалоги и слой поиска учитываются отдельно. «Сверить» означает, что покрытие ещё предстоит уточнить.</p>
-<p>Раскройте раздел, чтобы увидеть все статусы. При выборе статуса полосы показывают его долю в каждом разделе.</p>
-</details></footer>
 </main>
-<script type="application/json" id="report">{"date":"2026-12-25","groups":{"Заказы":[[1,0,0,2,0,0],[3,6,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]],"Товары":[[4,0,0,1,0,0],[5,6,0,0,0,0],[0,1,0,0,0,0],[0,0,0,0,0,0]],"Каталог":[[7,0,0,1,0,0],[1,2,0,0,0,0],[0,0,0,0,0,0],[0,1,0,0,0,0]],"Покупка":[[2,0,0,1,0,0],[6,2,0,0,0,0],[1,0,0,0,0,0],[0,0,0,0,0,0]],"Старт":[[2,0,0,0,0,0],[3,0,0,0,0,0],[2,0,0,0,0,0],[0,0,0,0,0,0]],"Аптеки":[[2,0,0,0,0,0],[4,0,0,0,0,0],[1,0,0,0,0,0],[0,0,0,0,0,0]],"Профиль":[[13,0,0,0,0,0],[8,0,0,0,0,0],[3,0,0,0,0,0],[0,0,0,0,0,0]],"Списки":[[5,0,0,0,0,0],[6,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]],"Выгода":[[9,0,0,0,0,0],[9,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]],"Поддержка":[[4,0,0,0,0,0],[3,0,0,0,0,0],[2,0,0,0,0,0],[0,0,0,0,0,0]],"Справка":[[4,0,0,0,0,0],[4,0,0,0,0,0],[1,0,0,0,0,0],[0,0,0,0,0,0]]}}</script>
-<script>
-'use strict';
-const $ = id => document.getElementById(id);
-const {date, groups} = JSON.parse($('report').textContent);
-const labels = ['Очередь','Сверить','В работе','В макете','На проверке','Принято'];
-const paths = {
- 'Заказы':'M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3',
- 'Покупка':'M2 3h3l3 13h11l3-9H6M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0',
- 'Каталог':'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
- 'Товары':'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M8 5l8 5',
- 'Профиль':'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
- 'Старт':'M3 10l9-8 9 8v11h-7v-7h-4v7H3Z',
- 'Аптеки':'M3 9h6V3h6v6h6v6h-6v6H9v-6H3Z',
- 'Списки':'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
- 'Выгода':'M5 19 19 5M9 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M20 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
- 'Поддержка':'M4 14v-3a8 8 0 0 1 16 0v6q0 4-6 4M4 11h3v7H4q-2 0-2-3v-1q0-3 2-3ZM20 11h-3v7h3q2 0 2-3v-1q0-3-2-3Z',
- 'Справка':'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 17v-6M12 7v.5'
-};
-const sum = a => a.reduce((x,y)=>x+y,0);
-const combine = rows => labels.map((_,i)=>sum(rows.map(r=>r[i])));
-const transferred = counts => sum(counts.slice(3));
-const percent = (n,total,digits=0) => (total ? 100*n/total : 0).toLocaleString('ru-RU',
-  {minimumFractionDigits:digits,maximumFractionDigits:1})+'%';
-const plural = n => ({one:'экран',few:'экрана',many:'экранов'})[new Intl.PluralRules('ru').select(n)];
-const all = Object.values(groups);
-const screens = combine(all.map(group=>group[0]));
-const total = sum(screens), ready = transferred(screens);
-$('date').dateTime=date;
-$('date').textContent=new Date(date+'T00:00:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-$('percent').textContent=percent(ready,total,1);
-$('ratio').textContent=ready+' из '+total+' '+plural(total);
-$('accepted').textContent=screens[5];
-$('left').textContent=total-ready;
-$('active').textContent='В работе · '+screens[2]+'　 На проверке · '+screens[4];
-$('stripes').innerHTML='<i class="done"></i>'.repeat(ready)+'<i></i>'.repeat(total-ready);
-$('screens').querySelector('b').textContent=total;
-$('extras').querySelector('b').textContent=sum(combine(all.flatMap(group=>group.slice(1))));
-Object.keys(groups).sort((a,b)=>a.localeCompare(b,'ru')).forEach(name=>$('group').add(new Option(name,name)));
-labels.forEach((s,i)=>$('status').add(new Option(s,i)));
-let extras=false;
-function refresh(){
-  const filter=$('group').value, index=$('status').selectedIndex-1;
-  $('screens').setAttribute('aria-pressed',String(!extras));
-  $('extras').setAttribute('aria-pressed',String(extras));
-  $('reset').disabled=!filter && index<0;
-  $('metric').textContent=index<0?'Перенесено':labels[index];
-  const rows=Object.entries(groups).filter(([name])=>!filter||filter===name)
-    .map(([name,group])=>{
-      const counts=extras ? combine(group.slice(1)) : group[0];
-      const n=index<0?transferred(counts):counts[index], size=sum(counts);
-      return {name,counts,n,size};
-    }).filter(row=>row.size && (index<0 || row.n))
-    .sort((a,b)=>b.n/b.size-a.n/a.size || a.name.localeCompare(b.name,'ru'));
-  const count=sum(rows.map(row=>index<0?row.size:row.n));
-  $('extraSummary').hidden=!extras;
-  if(extras){
-    const subset=filter?[groups[filter]]:all;
-    const parts=['Нижние панели','Диалоги','Слой поиска'].map((label,i)=>{
-      const byStatus=combine(subset.map(group=>group[i+1]));
-      return label+' — '+(index<0?sum(byStatus):byStatus[index]);
-    });
-    const audit=sum(subset.flatMap(group=>group.slice(1).map(row=>row[1])));
-    if(index<0 && audit) parts.push('Нужно сверить — '+audit);
-    $('extraSummary').textContent=parts.join(' · ');
-  }
-  $('matches').textContent=(extras?'Панели и окна':'Экраны')+' · '+count;
-  $('empty').hidden=rows.length!==0;
-  $('rows').innerHTML=rows.map(({name,counts,n,size})=>{
-    const statuses=labels.map((text,i)=>'<p class="'+(i===index?'selected':'')+'">'+text+'<b>'+counts[i]+'</b></p>').join('');
-    return '<details><summary><span class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'+name+'</span>'+
-      '<span class="measure"><span class="track"><span class="fill" style="width:'+100*n/size+'%"></span></span><b>'+n+' из '+size+'</b></span>'+
-      '<span class="share '+(n?'':'zero')+'">'+percent(n,size)+'</span></summary><div class="breakdown">'+statuses+'</div></details>';
-  }).join('');
-}
-$('screens').onclick=()=>{extras=false;refresh()};
-$('extras').onclick=()=>{extras=true;refresh()};
-$('group').onchange=$('status').onchange=refresh;
-$('reset').onclick=()=>{$('group').selectedIndex=$('status').selectedIndex=0;refresh();$('group').focus()};
-refresh();
-</script>
 </body>
 </html>
